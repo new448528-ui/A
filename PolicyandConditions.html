@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Policy & Conditions - Apex Esport</title>
+    <link rel="icon" href="logo.png" type="image/png">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #000;
+            min-height: 100vh;
+            color: #fff;
+            position: relative;
+            overflow-x: hidden;
+            padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+        }
+
+        .bg-particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .particle {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            background: rgba(255, 255, 255, 0.12);
+            border-radius: 50%;
+            animation: float linear infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(100vh) scale(0); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-10vh) scale(1); opacity: 0; }
+        }
+
+        .glow-1 {
+            position: fixed;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(0, 122, 255, 0.1) 0%, transparent 70%);
+            top: -150px;
+            right: -150px;
+            border-radius: 50%;
+            animation: glowPulse 5s ease-in-out infinite;
+            z-index: 0;
+        }
+
+        .glow-2 {
+            position: fixed;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(128, 0, 255, 0.08) 0%, transparent 70%);
+            bottom: -100px;
+            left: -100px;
+            border-radius: 50%;
+            animation: glowPulse 6s ease-in-out infinite reverse;
+            z-index: 0;
+        }
+
+        @keyframes glowPulse {
+            0%, 100% { transform: scale(1); opacity: 0.8; }
+            50% { transform: scale(1.15); opacity: 1; }
+        }
+
+        /* Top Bar */
+        .top-bar {
+            position: relative;
+            z-index: 10;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+            background: rgba(10, 10, 10, 0.85);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .top-bar .btn {
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: 1px solid;
+            font-family: 'Poppins', sans-serif;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .back-btn {
+            background: rgba(0, 122, 255, 0.1);
+            border-color: rgba(0, 122, 255, 0.3);
+            color: #007AFF;
+        }
+
+        .back-btn:hover {
+            background: rgba(0, 122, 255, 0.2);
+        }
+
+        /* Policy Page */
+        .policy-page {
+            position: relative;
+            z-index: 1;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .policy-page h1 {
+            text-align: center;
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .policy-page h1 span { color: #007AFF; }
+
+        .deco-line {
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(90deg, #007AFF, #8B5CF6);
+            margin: 12px auto 40px;
+            border-radius: 2px;
+        }
+
+        .policy-content {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 16px;
+            padding: 30px;
+        }
+
+        .policy-section {
+            margin-bottom: 30px;
+        }
+
+        .policy-section:last-child {
+            margin-bottom: 0;
+        }
+
+        .policy-section h2 {
+            font-size: 20px;
+            color: #007AFF;
+            margin-bottom: 15px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .policy-section p {
+            color: #aaa;
+            line-height: 1.7;
+            margin-bottom: 12px;
+            font-size: 14px;
+        }
+
+        .policy-section ul {
+            margin-left: 20px;
+            margin-bottom: 12px;
+        }
+
+        .policy-section li {
+            color: #aaa;
+            line-height: 1.7;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .back-btn {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 10px 24px;
+            background: rgba(0, 122, 255, 0.1);
+            border: 1px solid rgba(0, 122, 255, 0.3);
+            color: #007AFF;
+            text-decoration: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .back-btn:hover {
+            background: rgba(0, 122, 255, 0.2);
+        }
+
+        @media (max-width: 600px) {
+            .top-bar { padding: 12px 15px; }
+            .policy-page { padding: 20px 15px; }
+            .policy-content { padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-particles" id="particles"></div>
+    <div class="glow-1"></div>
+    <div class="glow-2"></div>
+
+    <div class="top-bar">
+        <a href="javascript:history.back()" class="btn back-btn">
+            ← Back
+        </a>
+    </div>
+
+    <div class="policy-page">
+        <h1>📜 <span>Policy</span> & Conditions</h1>
+        <div class="deco-line"></div>
+
+        <div class="policy-content">
+            <div class="policy-section">
+                <h2># Apex Esport – Terms of Service</h2>
+                <p><strong>Last Updated: May 2026</strong></p>
+                <p>Welcome to <strong>Apex Esport</strong>. By accessing, registering, or using our platform, tournaments, services, or website, you agree to comply with and be bound by the following Terms of Service. Please read these terms carefully before using our platform.</p>
+                <p>If you do not agree with any part of these Terms, you must not use our services.</p>
+            </div>
+
+            <div class="policy-section">
+                <h2>1. Acceptance of Terms</h2>
+                <p>By creating an account, joining tournaments, purchasing entries, or using any services provided by Apex Esport, you confirm that:</p>
+                <ul>
+                    <li>You are at least 13 years old or have parental permission</li>
+                    <li>You agree to follow all platform rules and tournament regulations</li>
+                    <li>You understand that violating these terms may result in suspension, disqualification, or permanent account ban</li>
+                </ul>
+                <p>These Terms apply to all users including:</p>
+                <ul>
+                    <li>Players</li>
+                    <li>Teams</li>
+                    <li>Spectators</li>
+                    <li>Streamers</li>
+                    <li>Content creators</li>
+                    <li>Tournament organizers</li>
+                </ul>
+            </div>
+
+            <div class="policy-section">
+                <h2>2. User Registration & Account Security</h2>
+                <p>To access tournaments and platform features, users must create an account.</p>
+                <p>You agree to:</p>
+                <ul>
+                    <li>Provide accurate and complete registration information</li>
+                    <li>Keep your login credentials secure</li>
+                    <li>Maintain updated account information</li>
+                    <li>Be fully responsible for activities under your account</li>
+                    <li>Notify Apex Esport immediately if unauthorized access is suspected</li>
+                </ul>
+                <h3>Account Restrictions</h3>
+                <p>The following are strictly prohibited:</p>
+                <ul>
+                    <li>Sharing accounts with others</li>
+                    <li>Creating fake or duplicate accounts</li>
+                    <li>Selling or transferring accounts</li>
+                    <li>Using another player's account</li>
+                </ul>
+                <p>Violation of these rules may result in permanent suspension.</p>
+            </div>
+
+            <div class="policy-section">
+                <h2>3. Fair Play & Anti-Cheat Policy</h2>
+                <p>Apex Esport is committed to providing a fair, competitive, and professional esports environment.</p>
+                <p>The following actions are strictly prohibited:</p>
+                <ul>
+                    <li>Using hacks, cheats, scripts, injectors, or third-party software</li>
+                    <li>Exploiting game bugs or glitches</li>
+                    <li>Stream sniping or unfair gameplay tactics</li>
+                    <li>Match-fixing or intentionally losing matches</li>
+                    <li>Betting or gambling related to tournaments</li>
+                    <li>Toxic behavior, harassment, racism, discrimination, or threats</li>
+                    <li>Unauthorized account access</li>
+                </ul>
+                <h3>Anti-Cheat Enforcement</h3>
+                <p>If any player is found using hacks, cheats, or unfair software:</p>
+                <ul>
+                    <li>The player will be permanently banned</li>
+                    <li>Their team may also be disqualified</li>
+                    <li>Any winnings, rewards, or prize money will be canceled immediately</li>
+                    <li>No winning prize will be provided under any circumstances</li>
+                </ul>
+                <p>Apex Esport reserves the right to review gameplay footage, reports, screenshots, or anti-cheat logs for investigations.</p>
+            </div>
+
+            <div class="policy-section">
+                <h2>4. Team Participation Rules</h2>
+                <p>To maintain competitive integrity:</p>
+                <ul>
+                    <li>Only one official team entry is allowed per tournament</li>
+                    <li>Multiple team entries from the same organization or owner are not permitted</li>
+                    <li>A player cannot participate in multiple teams within the same tournament</li>
+                    <li>Fake teams or duplicate registrations may lead to disqualification</li>
+                </ul>
+                <p>Tournament administrators have full authority to verify team legitimacy.</p>
+            </div>
+
+            <div class="policy-section">
+                <h2>5. Tournament Rules & Participation</h2>
+                <p>By participating in Apex Esport tournaments, you agree to:</p>
+                <ul>
+                    <li>Follow all tournament-specific rules</li>
+                    <li>Join matches on scheduled time</li>
+                    <li>Respect admins, referees, and opponents</li>
+                    <li>Maintain sportsmanship during gameplay</li>
+                    <li>Accept official match decisions and results</li>
+                </ul>
+                <p>Failure to appear on time may result in:</p>
+                <ul>
+                    <li>Match forfeiture</li>
+                    <li>Elimination</li>
+                    <li>Temporary suspension from future events</li>
+                </ul>
+                <p>Admins reserve the right to make final decisions regarding disputes and tournament outcomes.</p>
+            </div>
+
+            <div class="policy-section">
+                <h2>6. Entry Fees & Refund Policy</h2>
+                <p>Tournament entry fees may apply for certain events.</p>
+                <h3>Refund Policy</h3>
+                <p>If a player or team completes payment but cannot participate due to a valid issue such as:</p>
+                <ul>
+                    <li>Technical problems</li>
+                    <li>Server issues</li>
+                    <li>Verified emergency situations</li>
+                    <li>Tournament cancellation</li>
+                    <li>Platform-related issues</li>
+                </ul>
+                <p>Then the player may request a refund.</p>
+                <h3>Refund Conditions</h3>
+                <ul>
+                    <li>Refund requests must be submitted before the tournament starts</li>
+                    <li>Refund approval depends on verification by the support team</li>
+                    <li>Refunds may take several business days to process</li>
+                </ul>
+                <p>No refunds will be provided for:</p>
+                <ul>
+                    <li>Rule violations</li>
+                    <li>Intentional absence</li>
+                    <li>Disqualification due to cheating or misconduct</li>
+                </ul>
+            </div>
+
+            <div class="policy-section">
+                <h2>7. Content & Intellectual Property</h2>
+                <p>All platform materials including:</p>
+                <ul>
+                    <li>Logos</li>
+                    <li>Graphics</li>
+                    <li>Designs</li>
+                    <li>Tournament systems</li>
+                    <li>Videos</li>
+                    <li>Software</li>
+                    <li>Branding</li>
+                    <li>Website content</li>
+                </ul>
+                <p>are the exclusive property of Apex Esport and protected under intellectual property laws.</p>
+                <p>Users may not:</p>
+                <ul>
+                    <li>Copy platform content</li>
+                    <li>Reproduce branding</li>
+                    <li>Sell or redistribute materials</li>
+                    <li>Create unauthorized derivative works</li>
+                </ul>
+                <p>without written permission from Apex Esport.</p>
+            </div>
+
+            <div class="policy-section">
+                <h2>8. Privacy Policy</h2>
+                <p>Your privacy matters to us.</p>
+                <p>We may collect:</p>
+                <ul>
+                    <li>Registration information</li>
+                    <li>Gameplay statistics</li>
+                    <li>Device information</li>
+                    <li>IP addresses</li>
+                    <li>Platform usage data</li>
+                </ul>
+                <p>This information is used to:</p>
+                <ul>
+                    <li>Improve platform security</li>
+                    <li>Prevent cheating and fraud</li>
+                    <li>Enhance user experience</li>
+                    <li>Manage tournaments effectively</li>
+                </ul>
+                <p>Apex Esport does not sell personal information to third parties for marketing purposes.</p>
+            </div>
+
+            <div class="policy-section">
+                <h2>9. Suspension & Termination</h2>
+                <p>Apex Esport reserves the right to suspend, restrict, or permanently terminate accounts for:</p>
+                <ul>
+                    <li>Cheating or hacking</li>
+                    <li>Fraudulent payments</li>
+                    <li>Abuse toward staff or players</li>
+                    <li>Violation of tournament rules</li>
+                    <li>Multiple account abuse</li>
+                    <li>Unauthorized activities</li>
+                </ul>
+                <p>Serious violations may result in:</p>
+                <ul>
+                    <li>Permanent bans</li>
+                    <li>Prize cancellation</li>
+                    <li>Tournament disqualification</li>
+                    <li>Legal action if necessary</li>
+                </ul>
+            </div>
+
+            <div class="policy-section">
+                <h2>10. Disclaimer</h2>
+                <p>All services are provided on an <strong>"as is"</strong> and <strong>"as available"</strong> basis.</p>
+                <p>Apex Esport does not guarantee:</p>
+                <ul>
+                    <li>Uninterrupted access</li>
+                    <li>Error-free services</li>
+                    <li>Permanent tournament availability</li>
+                    <li>Compatibility with all devices</li>
+                </ul>
+                <p>We reserve the right to:</p>
+                <ul>
+                    <li>Modify tournaments</li>
+                    <li>Update rules</li>
+                    <li>Cancel events</li>
+                    <li>Change platform features</li>
+                    <li>Suspend services temporarily</li>
+                </ul>
+                <p>without prior notice.</p>
+            </div>
+
+            <div class="policy-section">
+                <h2>11. Changes to Terms</h2>
+                <p>Apex Esport may update these Terms of Service at any time.</p>
+                <p>Users are responsible for reviewing updated terms regularly. Continued use of the platform after updates means you accept the revised Terms.</p>
+            </div>
+
+            <div class="policy-section">
+                <h2>12. Contact Information</h2>
+                <p>For support, tournament issues, refund requests, or general inquiries:</p>
+                <p>📧 Email: <a href="mailto:support@apexesport.com" style="color: #007AFF;">support@apexesport.com</a></p>
+                <p>Official Support Team: <strong>Apex Esport</strong></p>
+            </div>
+
+            <div class="policy-section">
+                <p>© 2026 Apex Esport. All Rights Reserved.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Particle Background Logic
+        (function createParticles() {
+            const container = document.getElementById('particles');
+            for (let i = 0; i < 60; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDuration = (Math.random() * 20 + 10) + 's';
+                particle.style.width = (Math.random() * 3 + 1) + 'px';
+                particle.style.height = particle.style.width;
+                container.appendChild(particle);
+            }
+        })();
+
+        // Set back button href based on referrer or stored source
+        document.addEventListener('DOMContentLoaded', function() {
+            const backBtn = document.querySelector('.back-btn');
+            if (backBtn) {
+                // Check if we have a stored source from the previous page
+                let source = sessionStorage.getItem('policySource');
+                
+                // If no stored source, try to use document.referrer
+                if (!source) {
+                    if (document.referrer.includes('index.html')) {
+                        source = 'index.html';
+                    } else if (document.referrer.includes('profile.html')) {
+                        source = 'profile.html';
+                    } else {
+                        source = 'index.html'; // default fallback
+                    }
+                }
+                
+                backBtn.href = source;
+            }
+        });
+    </script>
+</body>
+</html>

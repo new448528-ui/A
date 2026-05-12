@@ -1,0 +1,957 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verify Email - Apex Esport</title>
+    <link rel="icon" href="logo.png" type="image/png">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #000;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        .bg-particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .particle {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 50%;
+            animation: float linear infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(100vh) scale(0); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-10vh) scale(1); opacity: 0; }
+        }
+
+        .glow-1 {
+            position: fixed;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(0, 122, 255, 0.12) 0%, transparent 70%);
+            top: -80px;
+            right: -80px;
+            border-radius: 50%;
+            animation: glowPulse 4s ease-in-out infinite;
+            z-index: 0;
+        }
+
+        .glow-2 {
+            position: fixed;
+            width: 250px;
+            height: 250px;
+            background: radial-gradient(circle, rgba(128, 0, 255, 0.1) 0%, transparent 70%);
+            bottom: -60px;
+            left: -60px;
+            border-radius: 50%;
+            animation: glowPulse 5s ease-in-out infinite reverse;
+            z-index: 0;
+        }
+
+        @keyframes glowPulse {
+            0%, 100% { transform: scale(1); opacity: 0.8; }
+            50% { transform: scale(1.2); opacity: 1; }
+        }
+
+        .verify-container {
+            position: relative;
+            z-index: 1;
+            width: 90%;
+            max-width: 440px;
+            background: rgba(20, 20, 20, 0.95);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            padding: 24px 28px;
+            backdrop-filter: blur(20px);
+            box-shadow: 0 0 40px rgba(0, 0, 0, 0.5), 0 0 80px rgba(0, 122, 255, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+            animation: slideUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            opacity: 0;
+            transform: translateY(40px);
+        }
+
+        @keyframes slideUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: #007AFF;
+            text-decoration: none;
+            font-size: clamp(11px, 2.5vw, 13px);
+            font-weight: 500;
+            margin-bottom: 12px;
+            transition: color 0.3s ease;
+            cursor: pointer;
+            background: none;
+            border: none;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .back-link:hover {
+            color: #4da3ff;
+        }
+
+        .logo-section {
+            text-align: center;
+            margin-bottom: clamp(8px, 2vw, 14px);
+            animation: fadeInLogo 1s 0.3s ease forwards;
+            opacity: 0;
+        }
+
+        @keyframes fadeInLogo {
+            to { opacity: 1; }
+        }
+
+        .logo-section img {
+            width: clamp(40px, 8vw, 60px);
+            height: clamp(40px, 8vw, 60px);
+            object-fit: contain;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.05);
+            padding: clamp(5px, 1vw, 8px);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 0 30px rgba(0, 122, 255, 0.2);
+            animation: logoPulse 3s ease-in-out infinite;
+        }
+
+        @keyframes logoPulse {
+            0%, 100% { box-shadow: 0 0 30px rgba(0, 122, 255, 0.2); }
+            50% { box-shadow: 0 0 50px rgba(0, 122, 255, 0.4); }
+        }
+
+        .title-section {
+            text-align: center;
+            margin-bottom: 5px;
+            animation: fadeInUp 0.8s 0.5s ease forwards;
+            opacity: 0;
+        }
+
+        .title-section h1 {
+            color: #ffffff;
+            font-size: clamp(20px, 5vw, 28px);
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .title-section h1 span {
+            color: #007AFF;
+            font-weight: 800;
+        }
+
+        .deco-line {
+            width: 50px;
+            height: 2px;
+            background: linear-gradient(90deg, #007AFF, #8B5CF6);
+            margin: 8px auto 15px auto;
+            border-radius: 2px;
+            animation: expandLine 0.8s 0.7s ease forwards;
+            opacity: 0;
+            transform: scaleX(0);
+        }
+
+        @keyframes expandLine {
+            to { opacity: 1; transform: scaleX(1); }
+        }
+
+        @keyframes fadeInUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #ffffff;
+            font-size: clamp(11px, 2.5vw, 14px);
+            font-weight: 300;
+            margin-bottom: 20px;
+            animation: fadeInUp 0.8s 0.8s ease forwards;
+            opacity: 0;
+        }
+
+        .email-display {
+            text-align: center;
+            margin-bottom: 20px;
+            animation: fadeInUp 0.8s 1s ease forwards;
+            opacity: 0;
+        }
+
+        .email-display p {
+            color: #aaa;
+            font-size: clamp(11px, 2.5vw, 13px);
+            margin-bottom: 4px;
+        }
+
+        .email-display .email-highlight {
+            color: #007AFF;
+            font-weight: 600;
+            font-size: clamp(12px, 3vw, 14px);
+        }
+
+        .code-section {
+            text-align: center;
+            margin-bottom: 20px;
+            animation: fadeInUp 0.8s 1.2s ease forwards;
+            opacity: 0;
+        }
+
+        .code-section label {
+            display: block;
+            color: #aaa;
+            font-size: clamp(10px, 2vw, 12px);
+            font-weight: 500;
+            margin-bottom: 10px;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        .code-inputs {
+            display: flex;
+            justify-content: center;
+            gap: clamp(6px, 1.5vw, 8px);
+            margin-bottom: 15px;
+        }
+
+        .code-inputs input {
+            width: clamp(44px, 12vw, 52px);
+            height: clamp(48px, 13vw, 56px);
+            text-align: center;
+            font-size: clamp(22px, 6vw, 28px);
+            font-weight: 700;
+            font-family: 'Poppins', sans-serif;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 10px;
+            color: #fff;
+            outline: none;
+            transition: all 0.3s ease;
+            -moz-appearance: textfield;
+            appearance: textfield;
+        }
+
+        .code-inputs input::-webkit-outer-spin-button,
+        .code-inputs input::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+
+        .code-inputs input::placeholder {
+            color: #444;
+            font-size: clamp(16px, 4vw, 20px);
+        }
+
+        .code-inputs input:focus {
+            border-color: #007AFF;
+            background: rgba(0, 122, 255, 0.05);
+            box-shadow: 0 0 20px rgba(0, 122, 255, 0.15);
+        }
+
+        .code-inputs input.error {
+            border-color: #ff4444;
+            background: rgba(255, 68, 68, 0.05);
+            box-shadow: 0 0 15px rgba(255, 68, 68, 0.1);
+            animation: shakeInput 0.4s ease;
+        }
+
+        @keyframes shakeInput {
+            0%, 100% { transform: translateX(0); }
+            20% { transform: translateX(-6px); }
+            40% { transform: translateX(6px); }
+            60% { transform: translateX(-4px); }
+            80% { transform: translateX(4px); }
+        }
+
+        .timer-row {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 15px;
+        }
+
+        .timer-circle {
+            width: clamp(32px, 7vw, 40px);
+            height: clamp(32px, 7vw, 40px);
+            position: relative;
+        }
+
+        .timer-circle svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        .timer-circle .timer-bg {
+            fill: none;
+            stroke: rgba(255, 255, 255, 0.08);
+            stroke-width: 3;
+        }
+
+        .timer-circle .timer-progress {
+            fill: none;
+            stroke: #007AFF;
+            stroke-width: 3;
+            stroke-linecap: round;
+            stroke-dasharray: 113;
+            stroke-dashoffset: 0;
+            transition: stroke-dashoffset 1s linear;
+        }
+
+        .timer-circle .timer-expired {
+            fill: none;
+            stroke: #ff4444;
+            stroke-width: 3;
+            stroke-linecap: round;
+        }
+
+        .timer-text {
+            color: #007AFF;
+            font-size: clamp(11px, 2.5vw, 13px);
+            font-weight: 600;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .timer-text.expired {
+            color: #ff4444;
+        }
+
+        .resend-row {
+            text-align: center;
+            margin-bottom: 18px;
+            animation: fadeInUp 0.8s 1.4s ease forwards;
+            opacity: 0;
+        }
+
+        .resend-btn {
+            background: none;
+            border: 1px solid rgba(0, 122, 255, 0.3);
+            color: #007AFF;
+            padding: 6px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: clamp(10px, 2vw, 12px);
+            font-weight: 500;
+            font-family: 'Poppins', sans-serif;
+            transition: all 0.3s ease;
+        }
+
+        .resend-btn:hover:not(.disabled) {
+            background: rgba(0, 122, 255, 0.1);
+            border-color: #007AFF;
+        }
+
+        .resend-btn.disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+            border-color: #444;
+            color: #666;
+        }
+
+        .error-message {
+            display: none;
+            text-align: center;
+            color: #ff4444;
+            font-size: clamp(10px, 2vw, 12px);
+            font-weight: 500;
+            margin-bottom: 10px;
+            animation: fadeInUp 0.4s ease;
+        }
+
+        .error-message.show {
+            display: block;
+        }
+
+        .verify-btn {
+            width: 100%;
+            padding: clamp(10px, 2vw, 14px);
+            background: linear-gradient(135deg, #007AFF 0%, #8B5CF6 100%);
+            color: #fff;
+            font-size: clamp(13px, 2.5vw, 15px);
+            font-weight: 600;
+            font-family: 'Poppins', sans-serif;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            letter-spacing: 0.5px;
+            margin-top: 5px;
+            animation: fadeInUp 0.8s 1.6s ease forwards;
+            opacity: 0;
+        }
+
+        .verify-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .verify-btn:hover::before {
+            left: 100%;
+        }
+
+        .verify-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(0, 122, 255, 0.3);
+        }
+
+        .verify-btn:active {
+            transform: translateY(0);
+        }
+
+        .verify-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .divider {
+            display: flex;
+            align-items: center;
+            margin: 15px 0;
+            gap: 12px;
+            animation: fadeInUp 0.8s 1.8s ease forwards;
+            opacity: 0;
+        }
+
+        .divider::before, .divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .divider span {
+            color: #666;
+            font-size: clamp(10px, 2vw, 12px);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .login-back {
+            text-align: center;
+            animation: fadeInUp 0.8s 2s ease forwards;
+            opacity: 0;
+        }
+
+        .login-back p {
+            color: #ffffff;
+            font-size: clamp(11px, 2.5vw, 13px);
+        }
+
+        .login-back a {
+            color: #007AFF;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        .login-back a:hover {
+            color: #4da3ff;
+        }
+
+        .footer-text {
+            text-align: center;
+            margin-top: 15px;
+            color: #ffffff;
+            font-size: clamp(9px, 1.8vw, 11px);
+            animation: fadeInUp 0.8s 2.2s ease forwards;
+            opacity: 0;
+        }
+
+        .success-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 100;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(5px);
+        }
+
+        .success-overlay.show {
+            display: flex;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .success-modal {
+            background: rgba(20, 20, 20, 0.98);
+            border: 1px solid rgba(74, 222, 128, 0.2);
+            border-radius: 20px;
+            padding: clamp(24px, 6vw, 40px);
+            text-align: center;
+            max-width: 380px;
+            width: 90%;
+            box-shadow: 0 0 60px rgba(74, 222, 128, 0.1);
+            animation: modalPop 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes modalPop {
+            from { opacity: 0; transform: scale(0.8) translateY(20px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        .success-modal .success-icon {
+            font-size: clamp(48px, 10vw, 64px);
+            margin-bottom: 12px;
+            animation: bounceIn 0.6s 0.2s ease forwards;
+            opacity: 0;
+        }
+
+        @keyframes bounceIn {
+            from { opacity: 0; transform: scale(0); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .success-modal h2 {
+            color: #4ade80;
+            font-size: clamp(18px, 4vw, 24px);
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .success-modal p {
+            color: #888;
+            font-size: clamp(11px, 2.5vw, 14px);
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+
+        .success-modal .continue-btn {
+            padding: clamp(10px, 2vw, 14px) clamp(24px, 5vw, 40px);
+            background: linear-gradient(135deg, #4ade80, #22c55e);
+            color: #000;
+            font-size: clamp(12px, 2.5vw, 14px);
+            font-weight: 700;
+            font-family: 'Poppins', sans-serif;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .success-modal .continue-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(74, 222, 128, 0.3);
+        }
+
+        @keyframes countdownPulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .countdown-pulse {
+            animation: countdownPulse 1s ease infinite;
+        }
+
+        /* ===== Small Phones (up to 360px) ===== */
+        @media (max-width: 360px) {
+            .verify-container { width: 95%; padding: 16px 14px; margin: 0 8px; }
+            .title-section h1 { font-size: 18px; }
+            .code-inputs input { width: 38px; height: 42px; font-size: 20px; }
+            .code-inputs { gap: 4px; }
+            .success-modal { padding: 20px; }
+        }
+
+        /* ===== Phones (361px - 480px) ===== */
+        @media (min-width: 361px) and (max-width: 480px) {
+            .verify-container { width: 92%; padding: 20px 18px; margin: 0 10px; }
+            .title-section h1 { font-size: 20px; }
+            .code-inputs input { width: 44px; height: 48px; font-size: 24px; }
+        }
+
+        /* ===== Tablets (481px - 768px) ===== */
+        @media (min-width: 481px) and (max-width: 768px) {
+            .verify-container { width: 70%; padding: 28px 30px; }
+        }
+
+        /* ===== Small Laptops / Large Tablets (769px - 1024px) ===== */
+        @media (min-width: 769px) and (max-width: 1024px) {
+            .verify-container { width: 50%; padding: 30px 32px; }
+        }
+
+        /* ===== Desktops (1025px and above) ===== */
+        @media (min-width: 1025px) {
+            .verify-container { width: 440px; padding: 24px 28px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-particles" id="particles"></div>
+    <div class="glow-1"></div>
+    <div class="glow-2"></div>
+
+    <div class="verify-container" id="verifyCard">
+        <button class="back-link" onclick="goBack()">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
+            Back to Sign Up
+        </button>
+
+        <div class="logo-section">
+            <img src="logo.png" alt="Apex Esport Logo">
+        </div>
+
+        <div class="title-section">
+            <h1>Verify <span>Email</span></h1>
+        </div>
+
+        <div class="deco-line"></div>
+        <p class="subtitle">Enter the 3-digit code sent to your email</p>
+
+        <div class="email-display">
+            <p>Code sent to</p>
+            <p class="email-highlight" id="displayEmail">user@example.com</p>
+        </div>
+
+        <div class="code-section">
+            <label>Verification Code</label>
+            <div class="code-inputs">
+                <input type="text" id="digit1" maxlength="1" inputmode="numeric" placeholder="•" autocomplete="one-time-code">
+                <input type="text" id="digit2" maxlength="1" inputmode="numeric" placeholder="•" autocomplete="one-time-code">
+                <input type="text" id="digit3" maxlength="1" inputmode="numeric" placeholder="•" autocomplete="one-time-code">
+            </div>
+
+            <div class="timer-row">
+                <div class="timer-circle">
+                    <svg width="40" height="40" viewBox="0 0 40 40">
+                        <circle class="timer-bg" cx="20" cy="20" r="18"/>
+                        <circle class="timer-progress" id="timerCircle" cx="20" cy="20" r="18"/>
+                        <circle class="timer-expired" id="timerExpired" cx="20" cy="20" r="18" style="display:none;"/>
+                    </svg>
+                </div>
+                <span class="timer-text" id="timerText">02:00</span>
+            </div>
+
+            <div class="resend-row">
+                <button class="resend-btn" id="resendBtn" onclick="resendCode()">Resend Code</button>
+            </div>
+
+            <div class="error-message" id="errorMsg">
+                ❌ Invalid code. Please try again.
+            </div>
+        </div>
+
+        <button type="button" class="verify-btn" id="verifyBtn" onclick="verifyCode()">Verify Code</button>
+
+        <div class="divider"><span>or</span></div>
+
+        <div class="login-back">
+            <p>Already have an account? <a href="index.html">Login</a></p>
+        </div>
+
+        <div class="footer-text">
+            <p>&copy; 2026 Apex Esport. All rights reserved.</p>
+        </div>
+    </div>
+
+    <!-- Success Overlay -->
+    <div class="success-overlay" id="successOverlay">
+        <div class="success-modal">
+            <div class="success-icon">🎉</div>
+            <h2>Account Created!</h2>
+            <p>Your email has been verified successfully.<br>Welcome to Apex Esport!</p>
+            <button class="continue-btn" onclick="goToHome()">Continue to Home</button>
+        </div>
+    </div>
+
+    <script>
+        // Generate background particles
+        (function createParticles() {
+            const container = document.getElementById('particles');
+            for (let i = 0; i < 50; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDuration = (Math.random() * 15 + 10) + 's';
+                particle.style.animationDelay = (Math.random() * 10) + 's';
+                particle.style.width = (Math.random() * 4 + 1) + 'px';
+                particle.style.height = particle.style.width;
+                container.appendChild(particle);
+            }
+        })();
+
+        // Timer variables
+        let totalSeconds = 120; // 2 minutes
+        let remainingSeconds = totalSeconds;
+        let timerInterval = null;
+        let resendCooldown = 30; // 30 seconds cooldown for resend
+        let resendTimerInterval = null;
+
+        // DOM elements
+        const digit1 = document.getElementById('digit1');
+        const digit2 = document.getElementById('digit2');
+        const digit3 = document.getElementById('digit3');
+        const timerText = document.getElementById('timerText');
+        const timerCircle = document.getElementById('timerCircle');
+        const timerExpired = document.getElementById('timerExpired');
+        const resendBtn = document.getElementById('resendBtn');
+        const verifyBtn = document.getElementById('verifyBtn');
+        const errorMsg = document.getElementById('errorMsg');
+        const displayEmail = document.getElementById('displayEmail');
+        const successOverlay = document.getElementById('successOverlay');
+
+        // Circumference for SVG circle animation
+        const circumference = 2 * Math.PI * 18; // r=18
+        timerCircle.style.strokeDasharray = circumference;
+        timerCircle.style.strokeDashoffset = 0;
+
+        // Initialize
+        function init() {
+            // Display the email from signup
+            const email = localStorage.getItem('userEmail') || 'user@example.com';
+            displayEmail.textContent = email;
+
+            // Generate and store verification code
+            generateCode();
+
+            // Start the countdown
+            startTimer();
+
+            // Auto-focus first input
+            digit1.focus();
+
+            // Setup input navigation
+            setupInputNavigation();
+        }
+
+        // Generate a random 3-digit code
+        function generateCode() {
+            const code = Math.floor(100 + Math.random() * 900); // 100-999
+            localStorage.setItem('verifyCode', code.toString());
+            console.log('Verification code:', code); // For testing purposes
+        }
+
+        // Start the countdown timer
+        function startTimer() {
+            remainingSeconds = totalSeconds;
+            clearInterval(timerInterval);
+
+            timerInterval = setInterval(() => {
+                remainingSeconds--;
+
+                if (remainingSeconds <= 0) {
+                    clearInterval(timerInterval);
+                    timerExpired.style.display = 'block';
+                    timerCircle.style.display = 'none';
+                    timerText.textContent = 'EXPIRED';
+                    timerText.classList.add('expired');
+                    verifyBtn.disabled = true;
+                    verifyBtn.style.opacity = '0.4';
+                    verifyBtn.style.cursor = 'not-allowed';
+                }
+
+                updateTimerDisplay();
+                updateTimerCircle();
+            }, 1000);
+        }
+
+        // Update timer text display
+        function updateTimerDisplay() {
+            const minutes = Math.floor(remainingSeconds / 60);
+            const seconds = remainingSeconds % 60;
+            timerText.textContent = String(minutes).padStart(2, '0') + ':' + String(seconds).padStart(2, '0');
+        }
+
+        // Update the SVG circle progress
+        function updateTimerCircle() {
+            const progress = remainingSeconds / totalSeconds;
+            const offset = circumference * (1 - progress);
+            timerCircle.style.strokeDashoffset = offset;
+
+            // Change color when less than 30 seconds remaining
+            if (remainingSeconds <= 30) {
+                timerCircle.style.stroke = '#ff4444';
+                timerText.classList.add('countdown-pulse');
+            } else {
+                timerCircle.style.stroke = '#007AFF';
+                timerText.classList.remove('countdown-pulse');
+            }
+        }
+
+        // Setup input navigation (auto-focus next input)
+        function setupInputNavigation() {
+            digit1.addEventListener('input', () => {
+                if (digit1.value.length === 1) digit2.focus();
+            });
+            digit2.addEventListener('input', () => {
+                if (digit2.value.length === 1) digit3.focus();
+            });
+            digit3.addEventListener('input', () => {
+                if (digit3.value.length === 1) verifyBtn.focus();
+            });
+
+            // Allow only numeric input
+            [digit1, digit2, digit3].forEach(input => {
+                input.addEventListener('keydown', (e) => {
+                    if (!/[\d]/.test(e.key) && e.key !== 'Backspace' && e.key !== 'Delete' && e.key !== 'Tab' && e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') {
+                        e.preventDefault();
+                    }
+                });
+            });
+        }
+
+        // Verify the code
+        function verifyCode() {
+            const storedCode = localStorage.getItem('verifyCode');
+            const enteredCode = digit1.value + digit2.value + digit3.value;
+
+            // Clear previous error state
+            errorMsg.classList.remove('show');
+            [digit1, digit2, digit3].forEach(input => input.classList.remove('error'));
+
+            if (enteredCode.length !== 3) {
+                errorMsg.textContent = '⚠ Please enter the complete 3-digit code.';
+                errorMsg.classList.add('show');
+                [digit1, digit2, digit3].forEach(input => {
+                    if (!input.value) input.classList.add('error');
+                });
+                return;
+            }
+
+            if (remainingSeconds <= 0) {
+                errorMsg.textContent = '⏰ Code has expired. Please resend.';
+                errorMsg.classList.add('show');
+                return;
+            }
+
+            if (enteredCode === storedCode) {
+                // SUCCESS - Mark account as verified
+                localStorage.setItem('isVerified', 'true');
+                localStorage.setItem('accountCreated', 'true');
+
+                // Show success overlay
+                successOverlay.classList.add('show');
+            } else {
+                // FAILURE - Show error with shake
+                errorMsg.textContent = '❌ Invalid code. Please try again.';
+                errorMsg.classList.add('show');
+                [digit1, digit2, digit3].forEach(input => input.classList.add('error'));
+
+                // Shake the code inputs
+                const card = document.getElementById('verifyCard');
+                card.classList.add('shake');
+                setTimeout(() => card.classList.remove('shake'), 500);
+
+                // Clear inputs and refocus
+                digit1.value = '';
+                digit2.value = '';
+                digit3.value = '';
+                digit1.focus();
+            }
+        }
+
+        // Resend code
+        function resendCode() {
+            if (resendBtn.classList.contains('disabled')) return;
+
+            // Generate new code
+            generateCode();
+            console.log('New verification code:', localStorage.getItem('verifyCode'));
+
+            // Reset timer
+            clearInterval(timerInterval);
+            timerExpired.style.display = 'none';
+            timerCircle.style.display = 'block';
+            timerText.classList.remove('expired');
+            verifyBtn.disabled = false;
+            verifyBtn.style.opacity = '';
+            verifyBtn.style.cursor = '';
+            remainingSeconds = totalSeconds;
+            updateTimerDisplay();
+            updateTimerCircle();
+            startTimer();
+
+            // Start resend cooldown
+            let cooldown = resendCooldown;
+            resendBtn.classList.add('disabled');
+            resendBtn.textContent = `Resend (${cooldown}s)`;
+
+            clearInterval(resendTimerInterval);
+            resendTimerInterval = setInterval(() => {
+                cooldown--;
+                resendBtn.textContent = `Resend (${cooldown}s)`;
+
+                if (cooldown <= 0) {
+                    clearInterval(resendTimerInterval);
+                    resendBtn.classList.remove('disabled');
+                    resendBtn.textContent = 'Resend Code';
+                }
+            }, 1000);
+
+            // Clear inputs and show success hint
+            digit1.value = '';
+            digit2.value = '';
+            digit3.value = '';
+            errorMsg.classList.remove('show');
+            [digit1, digit2, digit3].forEach(input => input.classList.remove('error'));
+            digit1.focus();
+
+            // Brief flash effect on button
+            resendBtn.style.background = 'rgba(0, 122, 255, 0.2)';
+            setTimeout(() => { resendBtn.style.background = ''; }, 500);
+        }
+
+        // Go back to signup page
+        function goBack() {
+            window.location.href = 'signup.html';
+        }
+
+        // Go to home page
+        function goToHome() {
+            successOverlay.classList.remove('show');
+            // Fade out effect
+            document.body.style.opacity = '0';
+            document.body.style.transition = 'opacity 0.5s ease';
+            setTimeout(() => {
+                window.location.href = 'home.html';
+            }, 500);
+        }
+
+        // Initialize on page load
+        window.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>

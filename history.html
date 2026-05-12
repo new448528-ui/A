@@ -1,0 +1,1031 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>History - Apex Esport</title>
+    <link rel="icon" href="logo.png" type="image/png">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #000;
+            min-height: 100vh;
+            color: #fff;
+            position: relative;
+            overflow-x: hidden;
+            padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+        }
+
+        .bg-particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .particle {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            background: rgba(255, 255, 255, 0.12);
+            border-radius: 50%;
+            animation: float linear infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(100vh) scale(0); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-10vh) scale(1); opacity: 0; }
+        }
+
+        .glow-1 {
+            position: fixed;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(0, 122, 255, 0.1) 0%, transparent 70%);
+            top: -150px;
+            right: -150px;
+            border-radius: 50%;
+            animation: glowPulse 5s ease-in-out infinite;
+            z-index: 0;
+        }
+
+        .glow-2 {
+            position: fixed;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(128, 0, 255, 0.08) 0%, transparent 70%);
+            bottom: -100px;
+            left: -100px;
+            border-radius: 50%;
+            animation: glowPulse 6s ease-in-out infinite reverse;
+            z-index: 0;
+        }
+
+        @keyframes glowPulse {
+            0%, 100% { transform: scale(1); opacity: 0.8; }
+            50% { transform: scale(1.15); opacity: 1; }
+        }
+
+        /* Navbar */
+        .navbar {
+            position: relative;
+            z-index: 10;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: calc(18px + env(safe-area-inset-top)) 40px calc(18px + env(safe-area-inset-bottom)) 40px;
+            background: rgba(10, 10, 10, 0.85);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .nav-logo img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            object-fit: contain;
+        }
+
+        .nav-logo span {
+            font-size: 20px;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .nav-logo span em {
+            color: #007AFF;
+            font-style: normal;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #aaa;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .nav-links a:hover {
+            color: #007AFF;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #007AFF;
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-links a.active {
+            color: #007AFF;
+        }
+
+        .nav-links a.active::after {
+            width: 100%;
+        }
+
+        .nav-user {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .nav-user .avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #007AFF, #8B5CF6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        .nav-user span {
+            color: #ccc;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        /* History Page */
+        .history-page {
+            position: relative;
+            z-index: 1;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .history-page h1 {
+            text-align: center;
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            animation: fadeInUp 0.8s ease forwards;
+            opacity: 0;
+        }
+
+        .history-page h1 span {
+            color: #007AFF;
+        }
+
+        .deco-line {
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(90deg, #007AFF, #8B5CF6);
+            margin: 12px auto 30px;
+            border-radius: 2px;
+            animation: fadeInUp 0.8s 0.3s ease forwards;
+            opacity: 0;
+        }
+
+        /* History Filters */
+        .history-filters {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+            animation: fadeInUp 0.8s 0.5s ease forwards;
+            opacity: 0;
+        }
+
+        .history-filters select,
+        .history-filters input[type="text"] {
+            padding: 10px 16px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            color: #fff;
+            font-size: 13px;
+            font-family: 'Poppins', sans-serif;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .history-filters select {
+            appearance: none;
+            -webkit-appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M2 4l4 4 4-4' stroke='%23888' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 12px center;
+            padding-right: 32px;
+            cursor: pointer;
+        }
+
+        .history-filters select option {
+            background: #1a1a1a;
+            color: #fff;
+        }
+
+        .history-filters input::placeholder {
+            color: #555;
+        }
+
+        .history-filters select:focus,
+        .history-filters input:focus {
+            border-color: #007AFF;
+            box-shadow: 0 0 15px rgba(0, 122, 255, 0.15);
+        }
+
+        .filter-btn {
+            padding: 10px 24px;
+            background: linear-gradient(135deg, #007AFF 0%, #8B5CF6 100%);
+            color: #fff;
+            border: none;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 600;
+            font-family: 'Poppins', sans-serif;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .filter-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 122, 255, 0.3);
+        }
+
+        /* Stats Summary */
+        .stats-summary {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            animation: fadeInUp 0.8s 0.7s ease forwards;
+            opacity: 0;
+        }
+
+        .summary-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 14px;
+            padding: 20px 30px;
+            text-align: center;
+            min-width: 140px;
+        }
+
+        .summary-card .num {
+            font-size: 32px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #007AFF, #8B5CF6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .summary-card .lbl {
+            color: #888;
+            font-size: 12px;
+            margin-top: 4px;
+        }
+
+       /* History Cards */
+       .history-cards {
+           display: grid;
+           grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+           gap: 20px;
+           animation: fadeInUp 0.8s 0.9s ease forwards;
+           opacity: 0;
+       }
+
+       .history-card {
+           background: rgba(255, 255, 255, 0.03);
+           border: 1px solid rgba(255, 255, 255, 0.06);
+           border-radius: 16px;
+           padding: 20px;
+           transition: all 0.3s ease;
+           position: relative;
+           overflow: hidden;
+       }
+
+       .history-card:hover {
+           background: rgba(0, 122, 255, 0.08);
+           border-color: rgba(0, 122, 255, 0.2);
+           transform: translateY(-4px);
+           box-shadow: 0 8px 30px rgba(0, 122, 255, 0.12);
+       }
+
+       .card-header {
+           display: flex;
+           justify-content: space-between;
+           align-items: flex-start;
+           margin-bottom: 14px;
+           padding-bottom: 12px;
+           border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+       }
+
+       .card-tournament-name {
+           font-size: 16px;
+           font-weight: 700;
+           color: #fff;
+           line-height: 1.3;
+           flex: 1;
+       }
+
+       .card-status {
+           padding: 4px 12px;
+           border-radius: 20px;
+           font-size: 11px;
+           font-weight: 600;
+           white-space: nowrap;
+           margin-left: 10px;
+       }
+
+       .status-active {
+           background: rgba(74, 222, 128, 0.15);
+           color: #4ade80;
+       }
+
+       .status-ended {
+           background: rgba(255, 170, 0, 0.15);
+           color: #ffaa00;
+       }
+
+       .status-playing {
+           background: rgba(0, 122, 255, 0.15);
+           color: #007AFF;
+       }
+
+       .card-details {
+           display: grid;
+           grid-template-columns: 1fr 1fr;
+           gap: 12px;
+           margin-bottom: 14px;
+       }
+
+       .card-detail-item {
+           display: flex;
+           flex-direction: column;
+           gap: 2px;
+       }
+
+       .card-detail-label {
+           font-size: 11px;
+           color: #666;
+           text-transform: uppercase;
+           letter-spacing: 0.5px;
+       }
+
+       .card-detail-value {
+           font-size: 14px;
+           color: #ccc;
+           font-weight: 500;
+       }
+
+       .card-mode-badge {
+           display: inline-block;
+           padding: 3px 10px;
+           border-radius: 6px;
+           font-size: 11px;
+           font-weight: 600;
+       }
+
+       .mode-solo {
+           background: rgba(255, 100, 100, 0.15);
+           color: #ff8888;
+       }
+
+       .mode-duo {
+           background: rgba(100, 200, 255, 0.15);
+           color: #64c8ff;
+       }
+
+       .mode-squad {
+           background: rgba(180, 100, 255, 0.15);
+           color: #b464ff;
+       }
+
+       .card-results {
+           margin-top: 12px;
+           padding-top: 12px;
+           border-top: 1px solid rgba(255, 255, 255, 0.06);
+       }
+
+       .card-results-title {
+           font-size: 12px;
+           color: #888;
+           margin-bottom: 8px;
+           font-weight: 600;
+       }
+
+       .result-players {
+           display: flex;
+           flex-direction: column;
+           gap: 6px;
+       }
+
+       .result-player {
+           display: flex;
+           align-items: center;
+           gap: 8px;
+           padding: 6px 10px;
+           background: rgba(255, 255, 255, 0.03);
+           border-radius: 8px;
+       }
+
+       .result-position {
+           font-size: 12px;
+           font-weight: 700;
+           min-width: 24px;
+       }
+
+       .pos-1 { color: #ffd700; }
+       .pos-2 { color: #c0c0c0; }
+       .pos-3 { color: #cd7f32; }
+
+       .result-name {
+           font-size: 13px;
+           color: #ddd;
+       }
+
+       .result-player.current-user {
+           background: rgba(0, 122, 255, 0.1);
+           border: 1px solid rgba(0, 122, 255, 0.2);
+       }
+
+       .no-results {
+           font-size: 12px;
+           color: #666;
+           font-style: italic;
+       }
+
+       .card-playing {
+           display: flex;
+           align-items: center;
+           gap: 8px;
+           padding: 8px 12px;
+           background: rgba(0, 122, 255, 0.1);
+           border-radius: 8px;
+           margin-top: 12px;
+       }
+
+       .playing-dot {
+           width: 8px;
+           height: 8px;
+           background: #007AFF;
+           border-radius: 50%;
+           animation: pulse 1.5s ease-in-out infinite;
+       }
+
+       @keyframes pulse {
+           0%, 100% { opacity: 1; transform: scale(1); }
+           50% { opacity: 0.5; transform: scale(1.2); }
+       }
+
+       .playing-text {
+           font-size: 13px;
+           color: #007AFF;
+           font-weight: 500;
+       }
+
+       /* History Table - Hidden by default */
+       .history-table-container {
+           display: none;
+       }
+
+        .no-history {
+            text-align: center;
+            padding: 60px 20px;
+            color: #666;
+            font-size: 15px;
+        }
+
+        .no-history .icon {
+            font-size: 48px;
+            margin-bottom: 12px;
+        }
+
+        @keyframes fadeInUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Very Small Phones (max 480px) */
+        @media (max-width: 480px) {
+            .navbar {
+                padding: 12px 16px;
+            }
+            .nav-logo img {
+                width: 28px;
+                height: 28px;
+            }
+            .nav-logo span {
+                font-size: 14px;
+            }
+            .nav-links {
+                display: none;
+            }
+            .history-page h1 {
+                font-size: 22px;
+            }
+            .history-cards {
+                grid-template-columns: 1fr;
+                gap: 12px;
+            }
+            .card-details {
+                grid-template-columns: 1fr;
+                gap: 6px;
+                padding: 12px;
+            }
+            .history-table {
+                font-size: 11px;
+            }
+            .history-table td,
+            .history-table thead th {
+                padding: 8px 6px;
+            }
+            .history-filters {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 8px;
+            }
+            .history-filters select,
+            .history-filters input {
+                width: 100%;
+                box-sizing: border-box;
+                padding: 10px;
+                font-size: 13px;
+            }
+            .history-filters button {
+                padding: 10px;
+                font-size: 13px;
+            }
+        }
+
+        /* Small Phones (481px - 768px) */
+        @media (min-width: 481px) and (max-width: 768px) {
+            .navbar {
+                padding: 15px 20px;
+            }
+            .nav-links {
+                display: none;
+            }
+            .history-page h1 {
+                font-size: 26px;
+            }
+            .history-cards {
+                grid-template-columns: 1fr;
+            }
+            .card-details {
+                grid-template-columns: 1fr;
+                gap: 8px;
+            }
+            .history-table {
+                font-size: 12px;
+            }
+            .history-table td,
+            .history-table thead th {
+                padding: 10px 8px;
+            }
+            .history-filters {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .history-filters select,
+            .history-filters input {
+                width: 100%;
+                box-sizing: border-box;
+            }
+        }
+
+        /* Tablets (769px - 1024px) */
+        @media (min-width: 769px) and (max-width: 1024px) {
+            .navbar {
+                padding: 16px 30px;
+            }
+            .nav-logo img {
+                width: 36px;
+                height: 36px;
+            }
+            .nav-logo span {
+                font-size: 18px;
+            }
+            .nav-links a {
+                font-size: 13px;
+            }
+            .history-cards {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        /* Small Laptops (1025px - 1440px) */
+        @media (min-width: 1025px) and (max-width: 1440px) {
+            .navbar {
+                padding: 20px 50px;
+            }
+            .nav-logo img {
+                width: 44px;
+                height: 44px;
+            }
+            .nav-logo span {
+                font-size: 22px;
+            }
+            .nav-links a {
+                font-size: 15px;
+            }
+            .history-cards {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        /* Large Screens (1441px+) */
+        @media (min-width: 1441px) {
+            .navbar {
+                padding: 24px 60px;
+            }
+            .nav-logo img {
+                width: 48px;
+                height: 48px;
+            }
+            .nav-logo span {
+                font-size: 24px;
+            }
+            .nav-links a {
+                font-size: 16px;
+            }
+            .history-cards {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        /* Landscape orientation for mobile */
+        @media (max-width: 768px) and (orientation: landscape) {
+            .navbar {
+                padding: 10px 16px;
+            }
+            .history-page h1 {
+                font-size: 20px;
+            }
+            .history-cards {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-particles" id="particles"></div>
+    <div class="glow-1"></div>
+    <div class="glow-2"></div>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-logo">
+            <img src="logo.png" alt="Apex Esport Logo">
+            <span><em>Apex</em> Esport</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="home.html" id="navHome">Home</a></li>
+            <li><a href="chat.html" id="navChat">Chat Support</a></li>
+            <li><a href="history.html" class="active" id="navHistory">History</a></li>
+        </ul>
+        <div class="nav-user">
+            <div class="avatar" id="userAvatar" onclick="window.location.href='profile.html'">A</div>
+            <span id="userName" onclick="window.location.href='profile.html'" style="cursor:pointer;">Player</span>
+        </div>
+    </nav>
+
+    <!-- History Page -->
+    <div class="history-page">
+        <h1>📜 <span>Match</span> History</h1>
+        <div class="deco-line"></div>
+
+       <!-- Filters -->
+       <div class="history-filters">
+           <select id="filterMode">
+               <option value="">All Modes</option>
+               <option value="solo">Solo</option>
+               <option value="duo">Duo</option>
+               <option value="squad">Squad</option>
+           </select>
+           <select id="filterStatus">
+               <option value="">All Status</option>
+               <option value="active">Active</option>
+               <option value="playing">Playing</option>
+               <option value="ended">Ended</option>
+           </select>
+           <input type="text" id="filterSearch" placeholder="Search tournament...">
+           <button class="filter-btn" onclick="applyFilters()">Filter</button>
+       </div>
+
+       <!-- Stats Summary -->
+        <div class="stats-summary">
+            <div class="summary-card">
+                <div class="num" id="totalMatches">0</div>
+                <div class="lbl">Total Matches</div>
+            </div>
+            <div class="summary-card">
+                <div class="num" id="totalWins">0</div>
+                <div class="lbl">Wins</div>
+            </div>
+            <div class="summary-card">
+                <div class="num" id="totalLosses">0</div>
+                <div class="lbl">Losses</div>
+            </div>
+            <div class="summary-card">
+                <div class="num" id="winRate">0%</div>
+                <div class="lbl">Win Rate</div>
+            </div>
+        </div>
+
+       <!-- History Cards -->
+       <div class="history-cards" id="cardsContainer"></div>
+    </div>
+
+    <script>
+        (function createParticles() {
+            const container = document.getElementById('particles');
+            for (let i = 0; i < 60; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDuration = (Math.random() * 20 + 10) + 's';
+                particle.style.animationDelay = (Math.random() * 15) + 's';
+                particle.style.width = (Math.random() * 4 + 1) + 'px';
+                particle.style.height = particle.style.width;
+                container.appendChild(particle);
+            }
+        })();
+
+        const isLoggedIn = localStorage.getItem('isLoggedIn') === 'true';
+        const userName = localStorage.getItem('userName') || 'Player';
+
+        if (!isLoggedIn) {
+            window.location.href = 'index.html';
+            throw new Error('Redirecting to login');
+        }
+
+        document.getElementById('userName').textContent = userName;
+        document.getElementById('userAvatar').textContent = userName.charAt(0).toUpperCase();
+
+        const currentPage = window.location.pathname.split('/').pop() || 'home.html';
+        const navLinks = document.querySelectorAll('.nav-links a');
+        navLinks.forEach(link => {
+            const href = link.getAttribute('href');
+            if (href === currentPage) {
+                link.classList.add('active');
+            } else {
+                link.classList.remove('active');
+            }
+        });
+
+        // Apply filters to cards
+        function applyFilters() {
+            const mode = document.getElementById('filterMode').value;
+            const status = document.getElementById('filterStatus').value;
+            const search = document.getElementById('filterSearch').value.trim().toLowerCase();
+
+            const cards = document.querySelectorAll('.history-card');
+            cards.forEach(card => {
+                let show = true;
+                const cardMode = card.getAttribute('data-mode');
+                const cardStatus = card.getAttribute('data-status');
+                const tournamentName = card.getAttribute('data-tournament');
+
+                if (mode && cardMode !== mode) show = false;
+                if (status && cardStatus !== status) show = false;
+                if (search && !tournamentName.toLowerCase().includes(search)) show = false;
+
+                card.style.display = show ? '' : 'none';
+            });
+        }
+
+        // Format date/time
+        function formatDateTime(dateStr) {
+            if (!dateStr) return '-';
+            const date = new Date(dateStr);
+            return date.toLocaleString('en-GB', {
+                day: '2-digit',
+                month: 'short',
+                year: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit',
+                hour12: true
+            }).replace(',', '');
+        }
+
+        // Get status badge class and text
+        function getStatusInfo(entry) {
+            if (entry.isPlaying) {
+                return { class: 'status-playing', text: 'Playing' };
+            } else if (entry.status === 'active' || !entry.isEnded) {
+                return { class: 'status-active', text: 'Active' };
+            } else {
+                return { class: 'status-ended', text: 'Ended' };
+            }
+        }
+
+        // Render a single tournament card
+        function renderCard(entry, index) {
+            const modeClass = (entry.mode || 'solo').toLowerCase();
+            const statusInfo = getStatusInfo(entry);
+            const entryFee = entry.entryFee || entry.entryFeeAmount || 'Free';
+
+            let cardHTML = `
+                <div class="history-card"
+                     data-mode="${modeClass}"
+                     data-status="${statusInfo.text.toLowerCase()}"
+                     data-tournament="${entry.tournamentName || 'Unknown'}">
+                    <div class="card-header">
+                        <div class="card-tournament-name">${entry.tournamentName || 'Unknown Tournament'}</div>
+                        <span class="card-status ${statusInfo.class}">${statusInfo.text}</span>
+                    </div>
+                    <div class="card-details">
+                        <div class="card-detail-item">
+                            <span class="card-detail-label">Card Number</span>
+                            <span class="card-detail-value">${entry.tournamentNumber || '-'}</span>
+                        </div>
+                        <div class="card-detail-item">
+                            <span class="card-detail-label">Mode</span>
+                            <span class="card-mode-badge mode-${modeClass}">${entry.mode || 'Solo'}</span>
+                        </div>
+                        <div class="card-detail-item">
+                            <span class="card-detail-label">Entry Fee</span>
+                            <span class="card-detail-value">${entryFee}</span>
+                        </div>
+                        <div class="card-detail-item">
+                            <span class="card-detail-label">Date & Time</span>
+                            <span class="card-detail-value">${formatDateTime(entry.date || entry.startTime)}</span>
+                        </div>
+            `;
+
+            // Add map if available
+            if (entry.map) {
+                cardHTML += `
+                        <div class="card-detail-item">
+                            <span class="card-detail-label">Map</span>
+                            <span class="card-detail-value">${entry.map}</span>
+                        </div>
+                `;
+            }
+
+            cardHTML += `</div>`; // Close card-details
+
+            // Show room ID and password if available
+            if (entry.roomId && entry.roomPass) {
+                cardHTML += `
+                    <div class="card-room-info" style="margin-top:12px;padding-top:12px;border-top:1px solid rgba(255,255,255,0.06);">
+                        <div class="card-detail-item" style="margin-bottom:8px;">
+                            <span class="card-detail-label">Room ID</span>
+                            <span class="card-detail-value" style="color:#4ade80;font-weight:600;">${entry.roomId}</span>
+                        </div>
+                        <div class="card-detail-item">
+                            <span class="card-detail-label">Room Password</span>
+                            <span class="card-detail-value" style="color:#4ade80;font-weight:600;">${entry.roomPass}</span>
+                        </div>
+                    </div>
+                `;
+            }
+
+            // Show playing status or results
+            if (entry.isPlaying) {
+                cardHTML += `
+                    <div class="card-playing">
+                        <div class="playing-dot"></div>
+                        <span class="playing-text">Currently Playing...</span>
+                    </div>
+                `;
+            } else if (entry.isEnded && entry.results && entry.results.length > 0) {
+                cardHTML += `
+                    <div class="card-results">
+                        <div class="card-results-title">🏆 Tournament Results</div>
+                        <div class="result-players">
+                `;
+
+                entry.results.forEach((result, posIndex) => {
+                    const position = posIndex + 1;
+                    const isCurrentUser = result.playerIdName === entry.playerIdName ||
+                                         result.playerName === userName;
+                    const posClass = position <= 3 ? `pos-${position}` : '';
+                    const medalEmoji = position === 1 ? '🥇' : position === 2 ? '🥈' : position === 3 ? '🥉' : `${position}.`;
+
+                    cardHTML += `
+                            <div class="result-player ${isCurrentUser ? 'current-user' : ''}">
+                                <span class="result-position ${posClass}">${medalEmoji}</span>
+                                <span class="result-name">${result.playerName || result.playerIdName || 'Unknown'}</span>
+                            </div>
+                    `;
+                });
+
+                cardHTML += `
+                        </div>
+                    </div>
+                `;
+            } else if (entry.roomId && entry.roomPass) {
+                // Show pending status for registered tournaments
+                cardHTML += `
+                    <div class="card-results" style="margin-top:12px;padding-top:12px;border-top:1px solid rgba(255,255,255,0.06);">
+                        <div class="card-results-title" style="color:#fbbf24;">⏳ Pending Results</div>
+                        <div class="no-results" style="padding:10px 0;">Tournament in progress. Results will be available after completion.</div>
+                    </div>
+                `;
+            }
+
+            cardHTML += `</div>`; // Close history-card
+
+            return cardHTML;
+        }
+
+        // Calculate and update stats
+        function updateStats(history) {
+            const total = history.length;
+            let wins = 0;
+            let losses = 0;
+            let endedMatches = 0;
+
+            history.forEach(entry => {
+                if (entry.isEnded && entry.results) {
+                    endedMatches++;
+                    const userPosition = entry.results.findIndex(r =>
+                        r.playerIdName === entry.playerIdName || r.playerName === userName
+                    );
+                    if (userPosition === 0) {
+                        wins++;
+                    } else {
+                        losses++;
+                    }
+                }
+            });
+
+            // Win rate based on ended matches only
+            const winRate = endedMatches > 0 ? ((wins / endedMatches) * 100).toFixed(1) : 0;
+
+            document.getElementById('totalMatches').textContent = total;
+            document.getElementById('totalWins').textContent = wins;
+            document.getElementById('totalLosses').textContent = losses;
+            document.getElementById('winRate').textContent = winRate + '%';
+        }
+
+        // Load tournament history from localStorage
+        function loadHistory() {
+            const cardsContainer = document.getElementById('cardsContainer');
+            const history = JSON.parse(localStorage.getItem('tournamentHistory') || '[]');
+
+            if (history.length === 0) {
+                cardsContainer.innerHTML = `
+                    <div class="no-history" style="grid-column: 1 / -1;">
+                        <div class="icon">🏆</div>
+                        <div>No tournament history found. Join a tournament to get started!</div>
+                    </div>
+                `;
+                updateStats([]);
+                return;
+            }
+
+            // Update stats
+            updateStats(history);
+
+            // Render cards
+            cardsContainer.innerHTML = history.map((entry, index) => renderCard(entry, index)).join('');
+
+            // Apply current filters
+            applyFilters();
+        }
+
+        // Call load history on page load
+        loadHistory();
+
+        // Also reload when page gets focus (in case data changed in another tab)
+        window.addEventListener('focus', loadHistory);
+    </script>
+</body>
+</html>

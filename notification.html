@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notifications - Apex Esport</title>
+    <link rel="icon" href="logo.png" type="image/png">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #000;
+            min-height: 100vh;
+            color: #fff;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        .bg-particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .particle {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            background: rgba(255, 255, 255, 0.12);
+            border-radius: 50%;
+            animation: float linear infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(100vh) scale(0); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-10vh) scale(1); opacity: 0; }
+        }
+
+        .glow-1 {
+            position: fixed;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(0, 122, 255, 0.1) 0%, transparent 70%);
+            top: -150px;
+            right: -150px;
+            border-radius: 50%;
+            animation: glowPulse 5s ease-in-out infinite;
+            z-index: 0;
+        }
+
+        .glow-2 {
+            position: fixed;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(128, 0, 255, 0.08) 0%, transparent 70%);
+            bottom: -100px;
+            left: -100px;
+            border-radius: 50%;
+            animation: glowPulse 6s ease-in-out infinite reverse;
+            z-index: 0;
+        }
+
+        @keyframes glowPulse {
+            0%, 100% { transform: scale(1); opacity: 0.8; }
+            50% { transform: scale(1.15); opacity: 1; }
+        }
+
+        /* Navbar */
+        .navbar {
+            position: relative;
+            z-index: 10;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 40px;
+            background: rgba(10, 10, 10, 0.85);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .nav-logo img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            object-fit: contain;
+        }
+
+        .nav-logo span {
+            font-size: 20px;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .nav-logo span em {
+            color: #007AFF;
+            font-style: normal;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #aaa;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .nav-links a:hover {
+            color: #007AFF;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #007AFF;
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-links a.active {
+            color: #007AFF;
+        }
+
+        .nav-links a.active::after {
+            width: 100%;
+        }
+
+        .nav-user {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .nav-user .avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #007AFF, #8B5CF6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        .nav-user span {
+            color: #ccc;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .logout-btn {
+            background: rgba(255, 70, 70, 0.1);
+            border: 1px solid rgba(255, 70, 70, 0.3);
+            color: #ff6b6b;
+            padding: 6px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 13px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .logout-btn:hover {
+            background: rgba(255, 70, 70, 0.2);
+            border-color: rgba(255, 70, 70, 0.5);
+        }
+
+        /* Notification Page */
+        .notification-page {
+            position: relative;
+            z-index: 1;
+            max-width: 700px;
+            margin: 0 auto;
+            padding: 30px 20px 60px;
+        }
+
+        .notification-page h1 {
+            text-align: center;
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            animation: fadeInUp 0.8s ease forwards;
+            opacity: 0;
+        }
+
+        .notification-page h1 span {
+            color: #007AFF;
+        }
+
+        .deco-line {
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(90deg, #007AFF, #8B5CF6);
+            margin: 12px auto 30px;
+            border-radius: 2px;
+            animation: fadeInUp 0.8s 0.3s ease forwards;
+            opacity: 0;
+        }
+
+        .notif-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            animation: fadeInUp 0.8s 0.5s ease forwards;
+            opacity: 0;
+        }
+
+        .notif-item {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 14px;
+            padding: 18px 20px;
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .notif-item:hover {
+            background: rgba(0, 122, 255, 0.08);
+            border-color: rgba(0, 122, 255, 0.2);
+            transform: translateX(-5px);
+        }
+
+        .notif-item.unread {
+            border-left: 3px solid #007AFF;
+        }
+
+        .notif-item .notif-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+
+        .notif-item .notif-icon.info {
+            background: rgba(0, 122, 255, 0.15);
+        }
+
+        .notif-item .notif-icon.success {
+            background: rgba(74, 222, 128, 0.15);
+        }
+
+        .notif-item .notif-icon.warning {
+            background: rgba(255, 170, 0, 0.15);
+        }
+
+        .notif-item .notif-icon.alert {
+            background: rgba(255, 68, 68, 0.15);
+        }
+
+        .notif-content h4 {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .notif-content p {
+            font-size: 12px;
+            color: #888;
+            line-height: 1.5;
+        }
+
+        .notif-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 8px;
+        }
+
+        .notif-time {
+            font-size: 11px;
+            color: #555;
+        }
+
+        .notif-read-btn {
+            background: none;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #888;
+            padding: 3px 10px;
+            border-radius: 6px;
+            font-size: 11px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .notif-read-btn:hover {
+            border-color: #007AFF;
+            color: #007AFF;
+        }
+
+        .empty-notifs {
+            text-align: center;
+            padding: 60px 20px;
+            color: #555;
+            animation: fadeInUp 0.8s 0.5s ease forwards;
+            opacity: 0;
+        }
+
+        .empty-notifs .icon {
+            font-size: 48px;
+            margin-bottom: 12px;
+        }
+
+        .mark-all-btn {
+            display: block;
+            margin: 20px auto 0;
+            padding: 10px 28px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #aaa;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 13px;
+            font-family: 'Poppins', sans-serif;
+            transition: all 0.3s ease;
+        }
+
+        .mark-all-btn:hover {
+            background: rgba(0, 122, 255, 0.1);
+            border-color: rgba(0, 122, 255, 0.3);
+            color: #007AFF;
+        }
+
+        @keyframes fadeInUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 768px) {
+            .navbar { padding: 15px 20px; }
+            .nav-links { display: none; }
+            .notification-page h1 { font-size: 24px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-particles" id="particles"></div>
+    <div class="glow-1"></div>
+    <div class="glow-2"></div>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-logo">
+            <img src="logo.png" alt="Apex Esport Logo">
+            <span><em>Apex</em> Esport</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="home.html" id="navHome">Home</a></li>
+            <li><a href="chat.html" id="navChat">Chat Support</a></li>
+            <li><a href="history.html" id="navHistory">History</a></li>
+        </ul>
+        <div class="nav-user">
+            <div class="avatar" id="userAvatar" onclick="window.location.href='profile.html'" style="cursor:pointer;">A</div>
+            <span id="userName" onclick="window.location.href='profile.html'" style="cursor:pointer;">Player</span>
+            <button class="logout-btn" onclick="confirmLogout()">Logout</button>
+        </div>
+    </nav>
+
+   <!-- Notification Page -->
+    <div class="notification-page">
+        <h1>🔔 <span>Notifications</span></h1>
+        <div class="deco-line"></div>
+
+        <div class="notif-list" id="notifList">
+            <div class="notif-item unread">
+                <div class="notif-icon success">✅</div>
+                <div class="notif-content">
+                    <h4>Tournament Registration Confirmed</h4>
+                    <p>You have been successfully registered for the Apex Championship #2323. Good luck!</p>
+                    <div class="notif-meta">
+                        <span class="notif-time">2 hours ago</span>
+                        <button class="notif-read-btn" onclick="markAsRead(this)">Mark as read</button>
+                    </div>
+                </div>
+            </div>
+            <div class="notif-item unread">
+                <div class="notif-icon info">ℹ️</div>
+                <div class="notif-content">
+                    <h4>New Tournament Available</h4>
+                    <p>A new Solo tournament has been added. Register now to secure your spot!</p>
+                    <div class="notif-meta">
+                        <span class="notif-time">5 hours ago</span>
+                        <button class="notif-read-btn" onclick="markAsRead(this)">Mark as read</button>
+                    </div>
+                </div>
+            </div>
+            <div class="notif-item unread">
+                <div class="notif-icon warning">⚠️</div>
+                <div class="notif-content">
+                    <h4>Match Reminder</h4>
+                    <p>Your Squad match starts in 30 minutes. Get ready!</p>
+                    <div class="notif-meta">
+                        <span class="notif-time">1 day ago</span>
+                        <button class="notif-read-btn" onclick="markAsRead(this)">Mark as read</button>
+                    </div>
+                </div>
+            </div>
+            <div class="notif-item">
+                <div class="notif-icon success">🏆</div>
+                <div class="notif-content">
+                    <h4>Match Won!</h4>
+                    <p>Congratulations! You won the Solo match in Apex Championship #2323.</p>
+                    <div class="notif-meta">
+                        <span class="notif-time">2 days ago</span>
+                        <button class="notif-read-btn" onclick="markAsRead(this)">Mark as read</button>
+                    </div>
+                </div>
+            </div>
+            <div class="notif-item">
+                <div class="notif-icon info">📋</div>
+                <div class="notif-content">
+                    <h4>Weekly Report</h4>
+                    <p>Your weekly stats: 12 matches played, 8 wins, 4 losses. Keep it up!</p>
+                    <div class="notif-meta">
+                        <span class="notif-time">3 days ago</span>
+                        <button class="notif-read-btn" onclick="markAsRead(this)">Mark as read</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        (function createParticles() {
+            const container = document.getElementById('particles');
+            for (let i = 0; i < 60; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDuration = (Math.random() * 20 + 10) + 's';
+                particle.style.animationDelay = (Math.random() * 15) + 's';
+                particle.style.width = (Math.random() * 4 + 1) + 'px';
+                particle.style.height = particle.style.width;
+                container.appendChild(particle);
+            }
+        })();
+
+        const isLoggedIn = localStorage.getItem('isLoggedIn') === 'true';
+        const userName = localStorage.getItem('userName') || 'Player';
+
+        if (!isLoggedIn) {
+            window.location.href = 'index.html';
+            throw new Error('Redirecting to login');
+        }
+
+        document.getElementById('userName').textContent = userName;
+        document.getElementById('userAvatar').textContent = userName.charAt(0).toUpperCase();
+
+        const currentPage = window.location.pathname.split('/').pop() || 'home.html';
+        const navLinks = document.querySelectorAll('.nav-links a');
+        navLinks.forEach(link => {
+            const href = link.getAttribute('href');
+            if (href === currentPage) {
+                link.classList.add('active');
+            } else {
+                link.classList.remove('active');
+            }
+        });
+
+        function markAsRead(btn) {
+            const item = btn.closest('.notif-item');
+            item.classList.remove('unread');
+            updateBadge();
+        }
+
+        function updateBadge() {
+            const unread = document.querySelectorAll('.notif-item.unread').length;
+            document.getElementById('bellBadge').textContent = unread;
+            if (unread === 0) {
+                document.getElementById('bellBadge').style.display = 'none';
+            }
+        }
+
+        function confirmLogout() {
+            localStorage.removeItem('isLoggedIn');
+            localStorage.removeItem('userEmail');
+            localStorage.removeItem('userName');
+            localStorage.removeItem('isVerified');
+            localStorage.removeItem('accountCreated');
+            localStorage.removeItem('verifyCode');
+            window.location.href = 'index.html';
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile - Apex Esport</title>
+    <link rel="icon" href="logo.png" type="image/png">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #000;
+            min-height: 100vh;
+            color: #fff;
+            position: relative;
+            overflow-x: hidden;
+            padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+        }
+
+        .bg-particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .particle {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            background: rgba(255, 255, 255, 0.12);
+            border-radius: 50%;
+            animation: float linear infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(100vh) scale(0); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-10vh) scale(1); opacity: 0; }
+        }
+
+        .glow-1 {
+            position: fixed;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(0, 122, 255, 0.1) 0%, transparent 70%);
+            top: -150px;
+            right: -150px;
+            border-radius: 50%;
+            animation: glowPulse 5s ease-in-out infinite;
+            z-index: 0;
+        }
+
+        .glow-2 {
+            position: fixed;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(128, 0, 255, 0.08) 0%, transparent 70%);
+            bottom: -100px;
+            left: -100px;
+            border-radius: 50%;
+            animation: glowPulse 6s ease-in-out infinite reverse;
+            z-index: 0;
+        }
+
+        @keyframes glowPulse {
+            0%, 100% { transform: scale(1); opacity: 0.8; }
+            50% { transform: scale(1.15); opacity: 1; }
+        }
+
+        /* Navbar */
+        .navbar {
+            position: relative;
+            z-index: 10;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 40px;
+            background: rgba(10, 10, 10, 0.85);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .nav-logo img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            object-fit: contain;
+        }
+
+        .nav-logo span {
+            font-size: 20px;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .nav-logo span em {
+            color: #007AFF;
+            font-style: normal;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #aaa;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: #007AFF;
+        }
+
+        .nav-user {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .nav-user .avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #007AFF, #8B5CF6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 14px;
+        }
+
+        .logout-btn {
+            background: rgba(255, 70, 70, 0.1);
+            border: 1px solid rgba(255, 70, 70, 0.3);
+            color: #ff6b6b;
+            padding: 6px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 13px;
+            font-family: 'Poppins', sans-serif;
+            transition: all 0.3s ease;
+        }
+
+        .logout-btn:hover {
+            background: rgba(255, 70, 70, 0.2);
+        }
+
+        /* Profile Page */
+        .profile-page {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .profile-page h1 {
+            text-align: center;
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .profile-page h1 span { color: #007AFF; }
+
+        .profile-header {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 16px;
+            margin-bottom: 30px;
+        }
+
+        .profile-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #007AFF, #8B5CF6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            font-weight: 700;
+        }
+
+        .profile-details {
+            background: rgba(255, 255, 255, 0.02);
+            padding: 25px;
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            margin-bottom: 20px;
+        }
+
+        .profile-details h3 {
+            font-size: 18px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: #007AFF;
+        }
+
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .detail-row.clickable {
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .detail-row.clickable:hover {
+            background: rgba(255, 255, 255, 0.03);
+        }
+
+        .detail-row .label { color: #888; font-size: 14px; }
+        .detail-row .value { color: #ccc; font-weight: 500; }
+
+        .detail-row input {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 6px;
+            padding: 8px 12px;
+            color: #fff;
+            font-family: 'Poppins', sans-serif;
+            display: none;
+        }
+
+        /* Editing State */
+        .detail-row.editing .value { display: none; }
+        .detail-row.editing input { display: block; }
+
+        .edit-btn {
+            background: rgba(0, 122, 255, 0.1);
+            border: 1px solid rgba(0, 122, 255, 0.3);
+            color: #007AFF;
+            padding: 6px 14px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        /* Notification Toast */
+        .notification-toast {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #1a1a1a;
+            padding: 15px 25px;
+            border-radius: 8px;
+            border-left: 4px solid #007AFF;
+            transform: translateX(150%);
+            transition: 0.4s;
+            z-index: 1000;
+        }
+        .notification-toast.show { transform: translateX(0); }
+        .notification-toast.error { border-left-color: #ff4646; }
+
+         @media (max-width: 600px) {
+             .navbar { padding: 15px; }
+             .nav-links { display: none; }
+         }
+         
+         /* Logout Modal Styles */
+         .logout-modal-overlay {
+             position: fixed;
+             top: 0;
+             left: 0;
+             width: 100%;
+             height: 100%;
+             background: rgba(0, 0, 0, 0.7);
+             display: flex;
+             align-items: center;
+             justify-content: center;
+             z-index: 1000;
+         }
+         
+         .logout-modal {
+             background: rgba(20, 20, 20, 0.95);
+             border: 1px solid rgba(255, 255, 255, 0.12);
+             border-radius: 16px;
+             padding: 24px 28px;
+             max-width: 320px;
+             width: 90%;
+             text-align: center;
+             box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+             backdrop-filter: blur(20px);
+         }
+         
+         .logout-modal h3 {
+             color: #fff;
+             font-size: 18px;
+             font-weight: 600;
+             margin-bottom: 16px;
+         }
+         
+         .logout-modal p {
+             color: #aaa;
+             font-size: 14px;
+             line-height: 1.5;
+             margin-bottom: 20px;
+         }
+         
+         .logout-modal-buttons {
+             display: flex;
+             gap: 10px;
+             justify-content: center;
+         }
+         
+         .logout-modal-btn {
+             padding: 10px 24px;
+             border-radius: 10px;
+             border: none;
+             font-size: 14px;
+             font-weight: 600;
+             font-family: 'Poppins', sans-serif;
+             cursor: pointer;
+             transition: all 0.2s;
+             min-height: 40px;
+         }
+         
+         .logout-modal-no {
+             background: rgba(255, 255, 255, 0.08);
+             border: 1px solid rgba(255, 255, 255, 0.15);
+             color: #ccc;
+         }
+         
+         .logout-modal-no:hover {
+             background: rgba(255, 255, 255, 0.12);
+             color: #fff;
+         }
+         
+         .logout-modal-yes {
+             background: linear-gradient(135deg, #ff4444, #ff6b6b);
+             color: #fff;
+         }
+         
+         .logout-modal-yes:hover {
+             transform: translateY(-2px);
+             box-shadow: 0 4px 12px rgba(255, 68, 68, 0.4);
+         }
+     </style>
+</head>
+<body>
+
+    <div class="bg-particles" id="particles"></div>
+    <div class="glow-1"></div>
+    <div class="glow-2"></div>
+
+    <nav class="navbar">
+        <div class="nav-logo">
+            <img src="logo.png" alt="Logo">
+            <span><em>Apex</em> Esport</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="home.html">Home</a></li>
+            <li><a href="chat.html">Support</a></li>
+            <li><a href="history.html">History</a></li>
+        </ul>
+        <div class="nav-user">
+            <div class="avatar" id="userAvatar">A</div>
+            <span id="userName">Player</span>
+            <button class="logout-btn" onclick="directLogout()">Logout</button>
+        </div>
+    </nav>
+
+    <div class="profile-page">
+        <h1>👤 <span>My</span> Profile</h1>
+        <div class="deco-line" style="width:60px;height:3px;background:linear-gradient(90deg,#007AFF,#8B5CF6);margin:12px auto 30px;border-radius:2px;"></div>
+
+        <!-- User Info Header -->
+        <div class="profile-header">
+            <div class="profile-avatar" id="profileAvatar">A</div>
+            <div class="profile-info">
+                <h2 id="profileName">Player</h2>
+                <p>Apex Esport Member</p>
+            </div>
+        </div>
+
+        <!-- Account Settings Section -->
+        <div class="profile-details">
+            <h3>
+                Account Details
+                <button class="edit-btn" id="editProfileBtn" onclick="toggleEditMode()">✏️ Edit</button>
+            </h3>
+            
+            <div class="detail-row" data-field="fullName">
+                <span class="label">Full Name</span>
+                <span class="value" id="detailFullName">Player</span>
+                <input type="text" id="inputFullName">
+            </div>
+
+            <div class="detail-row" data-field="username">
+                <span class="label">Username</span>
+                <span class="value" id="detailUsername">Player</span>
+                <input type="text" id="inputUsername">
+            </div>
+
+            <div class="detail-row" data-field="email">
+                <span class="label">Email</span>
+                <span class="value" id="detailEmail">player@apexesport.com</span>
+                <input type="email" id="inputEmail">
+            </div>
+
+            <div style="text-align: right; margin-top: 20px; display: none;" id="saveCancelContainer">
+                <button class="edit-btn" onclick="saveProfile()" style="background:rgba(74,222,128,0.1); color:#4ade80; border-color:#4ade80;">💾 Save</button>
+                <button class="edit-btn" onclick="cancelEdit()" style="background:rgba(255,255,255,0.05); color:#aaa; border-color:#444; margin-left:10px;">✖ Cancel</button>
+            </div>
+        </div>
+
+        <!-- Policy Section -->
+        <div class="profile-details">
+            <h3>Legal & Safety</h3>
+            <div class="detail-row clickable" onclick="sessionStorage.setItem('policySource', 'profile.html'); window.location.href='PolicyandConditions.html'">
+                <span class="label">Policy & Conditions</span>
+                <span class="value">View ➔</span>
+            </div>
+            <div class="detail-row">
+                <span class="label">Member Since</span>
+                <span class="value">January 2026</span>
+            </div>
+        </div>
+    </div>
+
+     <div class="notification-toast" id="notificationToast">
+         <span id="notifMessage">Message here</span>
+     </div>
+     
+     <!-- Custom Logout Confirmation Modal -->
+     <div class="logout-modal-overlay" id="logoutModalOverlay" style="display: none;">
+         <div class="logout-modal">
+             <h3>Confirm Logout</h3>
+             <p>Are you sure you want to logout?</p>
+             <div class="logout-modal-buttons">
+                 <button class="logout-modal-btn logout-modal-no" onclick="closeLogoutModal()">No</button>
+                 <button class="logout-modal-btn logout-modal-yes" onclick="confirmLogout()">Yes</button>
+             </div>
+         </div>
+     </div>
+
+     <script>
+         // Particle Background Logic
+         (function createParticles() {
+             const container = document.getElementById('particles');
+             for (let i = 0; i < 60; i++) {
+                 const particle = document.createElement('div');
+                 particle.classList.add('particle');
+                 particle.style.left = Math.random() * 100 + '%';
+                 particle.style.animationDuration = (Math.random() * 20 + 10) + 's';
+                 particle.style.width = (Math.random() * 3 + 1) + 'px';
+                 particle.style.height = particle.style.width;
+                 container.appendChild(particle);
+             }
+         })();
+
+         // Load User Data
+         let userName = localStorage.getItem('userName') || 'Player';
+         let userEmail = localStorage.getItem('userEmail') || 'player@apexesport.com';
+         let userFullName = localStorage.getItem('userFullName') || userName;
+
+         function updateUI() {
+             document.getElementById('userName').textContent = userName;
+             document.getElementById('userAvatar').textContent = userName.charAt(0).toUpperCase();
+             document.getElementById('profileAvatar').textContent = userName.charAt(0).toUpperCase();
+             document.getElementById('profileName').textContent = userName;
+             document.getElementById('detailFullName').textContent = userFullName;
+             document.getElementById('detailUsername').textContent = userName;
+             document.getElementById('detailEmail').textContent = userEmail;
+         }
+         updateUI();
+
+         let isEditing = false;
+         const originalData = {};
+
+         function toggleEditMode() {
+             isEditing = !isEditing;
+             const editBtn = document.getElementById('editProfileBtn');
+             const saveCancelContainer = document.getElementById('saveCancelContainer');
+             const editableRows = document.querySelectorAll('.detail-row[data-field]');
+             
+             const inName = document.getElementById('inputFullName');
+             const inUser = document.getElementById('inputUsername');
+             const inEmail = document.getElementById('inputEmail');
+
+             if (isEditing) {
+                 originalData.fullName = document.getElementById('detailFullName').textContent;
+                 originalData.userName = document.getElementById('detailUsername').textContent;
+                 originalData.email = document.getElementById('detailEmail').textContent;
+
+                 inName.value = originalData.fullName;
+                 inUser.value = originalData.userName;
+                 inEmail.value = originalData.email;
+
+                 editableRows.forEach(row => row.classList.add('editing'));
+                 saveCancelContainer.style.display = 'block';
+                 editBtn.style.display = 'none';
+             } else {
+                 editableRows.forEach(row => row.classList.remove('editing'));
+                 saveCancelContainer.style.display = 'none';
+                 editBtn.style.display = 'block';
+             }
+         }
+
+         function saveProfile() {
+             const newName = document.getElementById('inputFullName').value.trim();
+             const newUser = document.getElementById('inputUsername').value.trim();
+             const newEmail = document.getElementById('inputEmail').value.trim();
+
+             if (!newName || !newUser || !newEmail.includes('@')) {
+                 showNotification('Please fill all fields correctly', 'error');
+                 return;
+             }
+
+             localStorage.setItem('userFullName', newName);
+             localStorage.setItem('userName', newUser);
+             localStorage.setItem('userEmail', newEmail);
+
+             userName = newUser;
+             userFullName = newName;
+             userEmail = newEmail;
+
+             updateUI();
+             toggleEditMode();
+             showNotification('Profile updated successfully!', 'success');
+         }
+
+         function cancelEdit() {
+             toggleEditMode();
+         }
+
+         function showNotification(message, type) {
+             const toast = document.getElementById('notificationToast');
+             document.getElementById('notifMessage').textContent = message;
+             toast.className = 'notification-toast show ' + (type === 'error' ? 'error' : '');
+             setTimeout(() => toast.classList.remove('show'), 3000);
+         }
+
+         function directLogout() {
+             document.getElementById('logoutModalOverlay').style.display = 'flex';
+         }
+
+         function closeLogoutModal() {
+             document.getElementById('logoutModalOverlay').style.display = 'none';
+         }
+
+         function confirmLogout() {
+             closeLogoutModal();
+             localStorage.clear();
+             showNotification('Logged out successfully!', 'success');
+             setTimeout(() => {
+                 window.location.href = 'index.html';
+             }, 1000);
+         }
+     </script>
+</body>
+</html>
